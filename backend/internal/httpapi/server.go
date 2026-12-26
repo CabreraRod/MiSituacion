@@ -15,8 +15,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/metrics"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/metrics"
 )
 
 type Deps struct {

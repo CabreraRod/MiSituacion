@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 func TestParseRate(t *testing.T) {

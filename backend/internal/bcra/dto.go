@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 // Tipos que espejan el JSON de la API. A propósito NO tienen los campos

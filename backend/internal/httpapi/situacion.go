@@ -8,10 +8,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/situacion"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/situacion"
 )
 
 // SituacionGetter es lo que el handler necesita del servicio.

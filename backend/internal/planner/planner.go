@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 const (

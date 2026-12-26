@@ -19,10 +19,10 @@ import (
 
 	"golang.org/x/sync/singleflight"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cache"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/privacy"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cache"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/privacy"
 )
 
 // Result es lo que se cachea y lo que recibe la capa HTTP.

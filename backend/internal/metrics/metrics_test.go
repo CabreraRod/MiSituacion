@@ -7,7 +7,7 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/testutil"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
 )
 
 func TestErrorKind(t *testing.T) {

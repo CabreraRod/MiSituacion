@@ -8,7 +8,7 @@ Los dos se redeployan solos con cada push a `main`.
 ## 1. Backend en Render
 
 1. Entrá a <https://dashboard.render.com> e iniciá sesión con GitHub.
-2. **New → Blueprint** y elegí el repo `CabreraRod/borratusdeudas`. Render lee `render.yaml` y propone el servicio `mi-situacion-api`.
+2. **New → Blueprint** y elegí el repo `CabreraRod/MiSituacion`. Render lee `render.yaml` y propone el servicio `mi-situacion-api`.
 3. Te va a pedir dos valores:
    - `ALLOWED_ORIGINS`: por ahora dejalo vacío. Lo completás en el paso 3.
    - `TURNSTILE_SECRET`: vacío por ahora (sin captcha).

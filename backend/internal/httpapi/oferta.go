@@ -7,8 +7,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/planner"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/planner"
 )
 
 const (

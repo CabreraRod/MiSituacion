@@ -70,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="text-pretty">{AVISO_LEGAL}</p>
               <p>
                 <a
-                  href="https://github.com/CabreraRod/borratusdeudas"
+                  href="https://github.com/CabreraRod/MiSituacion"
                   className="font-medium text-tinta underline underline-offset-4"
                 >
                   Código abierto

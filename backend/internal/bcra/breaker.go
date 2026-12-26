@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 // State del circuit breaker.

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 // MaxInstallments acota las cuotas de una oferta (30 años).
