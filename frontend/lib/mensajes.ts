@@ -1,4 +1,5 @@
-// Mensajes listos para mandarle a la entidad. Lógica pura: arma texto, no
+// Mensajes listos para mandarle a la entidad y, si no contesta, el reclamo ante
+// el BCRA. Lógica pura: arma texto, no
 // guarda ni manda nada. El nombre y el DNI quedan entre corchetes para que la
 // persona los complete al enviarlo: nunca los pedimos.
 //
@@ -8,6 +9,7 @@
 //   https://www.bcra.gob.ar/corregir-datos-desactualizados-en-la-central-de-deudores/
 // - Cobranzas, libre deuda y trato: mismo recorrido y mismo plazo.
 //   https://www.bcra.gob.ar/reclamo-productos-servicios-financieros/
+// - Qué exige el BCRA para cada trámite: CENTRAL y SERVICIOS, más abajo.
 // - Trato digno y cobranzas que simulan ser judiciales: Ley 24.240, art. 8 bis.
 // - Reconocer una deuda reinicia la prescripción: Código Civil y Comercial,
 //   art. 2545. Plazos: 5 años en general (art. 2560) y 3 para las acciones
@@ -29,18 +31,36 @@ type Tipo = {
   reconoce: boolean;
   cuerpo: (d: Datos) => string;
   despues: string[];
-  /** Dónde seguir si la entidad no responde. */
-  reclamo: { texto: string; url: string };
+  /** El segundo paso, ante el BCRA, si la entidad no responde o responde mal. */
+  reclamo: Tramite & {
+    /** Qué se le había pedido a la entidad: "Le pedí que…". */
+    pedi: string;
+    /** Qué se le pide al BCRA: "Solicito que…". */
+    solicito: string;
+    /** Lo que el BCRA no resuelve, para no crear expectativas. */
+    limite?: string;
+  };
 };
 
-const RECLAMO_CENTRAL = {
-  texto: "Pedir la corrección al BCRA",
+/** Los dos trámites del BCRA y lo que exige cada uno. */
+type Tramite = { url: string; necesitas: string[] };
+
+const CENTRAL: Tramite = {
   url: "https://www.bcra.gob.ar/rectificacion-supresion-central-deudores/",
+  necesitas: [
+    "El número de reclamo que te dio la entidad.",
+    "Fotos de tu DNI, frente y dorso.",
+    "La respuesta de la entidad, si te contestó.",
+    "Los comprobantes que muestren el error.",
+  ],
 };
-const RECLAMO_SERVICIOS = {
-  texto: "Reclamar ante el BCRA",
+const SERVICIOS: Tramite = {
   url: "https://www.bcra.gob.ar/reclamo-productos-servicios-financieros/",
+  necesitas: ["El número de reclamo que te dio la entidad.", "Tu DNI.", "La respuesta de la entidad, si te contestó."],
 };
+
+const LO_DECIDE_LA_ENTIDAD =
+  "El reclamo sirve para que te contesten. Darte un plan o una quita lo decide la entidad.";
 
 const GUARDAR = "Mandalo por un canal oficial de la entidad y guardá el número de reclamo.";
 
@@ -63,7 +83,11 @@ Este pedido es solo de información: no reconozco la deuda ni renuncio a ningún
       "No pagues nada hasta tener la respuesta por escrito.",
       "Si te contestan que hay un juicio, consultá con un abogado antes de seguir.",
     ],
-    reclamo: RECLAMO_SERVICIOS,
+    reclamo: {
+      ...SERVICIOS,
+      pedi: "que me informe por escrito quién es el acreedor, de qué producto se trata y cuánto reclama por una deuda que figura a mi nombre",
+      solicito: "la entidad me entregue esa información por escrito. Este reclamo no implica reconocer la deuda",
+    },
   },
   refinanciar: {
     titulo: "Pedir un plan de pagos",
@@ -84,7 +108,12 @@ No acepto débitos ni refinanciaciones automáticas hasta confirmar una propuest
       "Cuando te contesten, cargá la oferta en «¿Me conviene?» para ver cuánto te cobran de verdad.",
       "No aceptes una cuota que no puedas sostener: si se cae el plan, volvés a empezar.",
     ],
-    reclamo: RECLAMO_SERVICIOS,
+    reclamo: {
+      ...SERVICIOS,
+      pedi: "que me informe por escrito cuánto reclama, separando capital, intereses y gastos, y que me mande una propuesta de pago",
+      solicito: "la entidad me responda por escrito y me informe el estado de la deuda",
+      limite: LO_DECIDE_LA_ENTIDAD,
+    },
   },
   quita: {
     titulo: "Ofrecer un pago único y cerrar la deuda",
@@ -105,7 +134,12 @@ Esta propuesta no implica reconocer el monto que reclaman.`,
       "Pagá solo a una cuenta a nombre de la entidad o del acreedor confirmado, nunca a la de una persona.",
       "Guardá el comprobante junto con la aceptación.",
     ],
-    reclamo: RECLAMO_SERVICIOS,
+    reclamo: {
+      ...SERVICIOS,
+      pedi: "que me responda por escrito una propuesta para cancelar la deuda con un pago único",
+      solicito: "la entidad me responda por escrito y me informe el estado de la deuda",
+      limite: LO_DECIDE_LA_ENTIDAD,
+    },
   },
   corregir: {
     titulo: "Corregir un dato que está mal",
@@ -120,7 +154,11 @@ Con base en la Ley 25.326 de Protección de los Datos Personales, les pido que r
       "Antes de reclamar, fijate de qué mes son los datos: si pagaste después, todavía no se ve.",
       "Adjuntá los comprobantes y guardá el número de reclamo.",
     ],
-    reclamo: RECLAMO_CENTRAL,
+    reclamo: {
+      ...CENTRAL,
+      pedi: "que corrija una deuda que informa a mi nombre en la Central de Deudores y que es incorrecta. El error es: [contá qué está mal]",
+      solicito: "se rectifique o suprima ese registro, según la Ley 25.326 de Protección de los Datos Personales",
+    },
   },
   "libre-deuda": {
     titulo: "Pedir el libre deuda",
@@ -133,7 +171,11 @@ Les pido que me entreguen el certificado de libre deuda y que informen la cancel
       "Guardá el libre deuda para siempre, junto con los comprobantes.",
       "Volvé a consultar tu situación en dos meses para ver si se actualizó.",
     ],
-    reclamo: RECLAMO_SERVICIOS,
+    reclamo: {
+      ...SERVICIOS,
+      pedi: "el certificado de libre deuda, porque terminé de pagar el [fecha del último pago]",
+      solicito: "la entidad me entregue el libre deuda e informe la cancelación",
+    },
   },
   trato: {
     titulo: "Frenar un maltrato en la cobranza",
@@ -153,7 +195,11 @@ Este mensaje no implica reconocer la deuda.`,
       "Guardá capturas, audios y el registro de llamadas.",
       "También podés denunciar en Defensa del Consumidor.",
     ],
-    reclamo: RECLAMO_SERVICIOS,
+    reclamo: {
+      ...SERVICIOS,
+      pedi: "que cesara el maltrato en la gestión de cobranza. Los hechos son: [contá qué pasó, con fechas y horarios]",
+      solicito: "la entidad cese esas conductas y me responda por escrito. Este reclamo no implica reconocer la deuda",
+    },
   },
 };
 
@@ -164,13 +210,28 @@ export function esObjetivo(v: string | null): v is Objetivo {
 }
 
 export function armarMensaje(objetivo: Objetivo, d: Datos): string {
-  // "Banco X S.A." al final de una oración dejaría dos puntos seguidos.
-  const cuerpo = MENSAJES[objetivo].cuerpo(d).replace(/\.\.(?!\.)/g, ".");
-  return `Hola. Soy [tu nombre y apellido], DNI [tu número].
+  return sinPuntoDoble(`Hola. Soy [tu nombre y apellido], DNI [tu número].
 
-${cuerpo}
+${MENSAJES[objetivo].cuerpo(d)}
 
-Gracias.`;
+Gracias.`);
+}
+
+/** El reclamo ante el BCRA, para pegar en su formulario web. */
+export function armarReclamo(objetivo: Objetivo, entidad: string): string {
+  const { pedi, solicito } = MENSAJES[objetivo].reclamo;
+  return sinPuntoDoble(`El [fecha] presenté un reclamo ante ${entidad}. Número de reclamo: [número].
+
+Le pedí ${pedi}.
+
+Pasaron más de 10 días hábiles y [no me respondió / me respondió, pero no lo resolvió].
+
+Solicito que ${solicito}.`);
+}
+
+/** "Banco X S.A." al final de una oración dejaría dos puntos seguidos. */
+function sinPuntoDoble(t: string): string {
+  return t.replace(/\.\.(?!\.)/g, ".");
 }
 
 /** El pedido que más sirve según qué tan atrasada está la deuda. */
