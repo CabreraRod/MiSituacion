@@ -25,7 +25,7 @@ La consulta oficial existe, pero muestra códigos, montos en miles de pesos y t�
 ## Demo
 
 <p align="center">
-  <img src="docs/demo.gif" width="320" alt="Recorrido por el sitio en un celular: se escribe un CUIL, aparece el semáforo con las deudas de cada situación, las deudas agrupadas por situación y un plan de pagos que termina en enero de 2028.">
+  <img src="docs/demo.gif" width="320" alt="Recorrido por el sitio en un celular: se escribe un CUIL, aparece el semáforo con las deudas de cada situación, se prepara un mensaje para la entidad, se ve que una refinanciación cobra $ 2.600.000 de más y se arma un plan de pagos que termina en enero de 2028.">
 </p>
 
 <p align="center"><sub>Datos de una persona inventada, servidos por el BCRA de prueba (<code>cmd/fakebcra</code>). No es nadie real.</sub></p>
