@@ -90,7 +90,8 @@ export function PlanResultado({ r, presupuesto }: Props) {
               {siguiente ? (
                 <>
                   {" "}
-                  Cuando la termines, pasá ese dinero a <strong className="text-tinta">{siguiente}</strong>.
+                  Cuando la termines, pasá ese dinero a <strong className="text-tinta">{siguiente}</strong>
+                  {siguiente.endsWith(".") ? "" : "."}
                 </>
               ) : (
                 " Cuando termines las otras, sumale también lo que les pagabas."
