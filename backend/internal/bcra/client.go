@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 const (

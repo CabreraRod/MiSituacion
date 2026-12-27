@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 const pct1 MonthlyRate = RateScale / 100 // 1 % mensual

@@ -7,7 +7,7 @@ import (
 
 	"pgregory.net/rapid"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 func TestEvaluateOffer(t *testing.T) {

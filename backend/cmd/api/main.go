@@ -13,13 +13,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cache"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/config"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/httpapi"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/metrics"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/privacy"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/situacion"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cache"
+	"github.com/CabreraRod/MiSituacion/backend/internal/config"
+	"github.com/CabreraRod/MiSituacion/backend/internal/httpapi"
+	"github.com/CabreraRod/MiSituacion/backend/internal/metrics"
+	"github.com/CabreraRod/MiSituacion/backend/internal/privacy"
+	"github.com/CabreraRod/MiSituacion/backend/internal/situacion"
 )
 
 func main() {

@@ -4,7 +4,7 @@
 
 👉 **[mi-situacion.vercel.app](https://mi-situacion.vercel.app)**
 
-[![CI](https://github.com/CabreraRod/borratusdeudas/actions/workflows/ci.yml/badge.svg)](https://github.com/CabreraRod/borratusdeudas/actions/workflows/ci.yml)
+[![CI](https://github.com/CabreraRod/MiSituacion/actions/workflows/ci.yml/badge.svg)](https://github.com/CabreraRod/MiSituacion/actions/workflows/ci.yml)
 
 > **Uso real:** recién publicado (diciembre 2026). Acá va el número de personas y de consultas, medido con Vercel Web Analytics: sin cookies y sin guardar la IP ([ADR 0007](docs/adr/0007-metricas-de-uso.md)).
 

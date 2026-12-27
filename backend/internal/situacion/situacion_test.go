@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cache"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/privacy"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cache"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/privacy"
 )
 
 // fakeFetcher responde lo que se le programe y cuenta las llamadas.

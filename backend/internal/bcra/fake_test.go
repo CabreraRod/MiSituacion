@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 // fakeBCRA es un servidor httptest programable: cada request a un endpoint

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 // Todas las carpetas de testdata se decodifican sin error y cumplen los

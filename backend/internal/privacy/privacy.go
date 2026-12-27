@@ -13,7 +13,7 @@ import (
 	"encoding/hex"
 	"errors"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 // MinKeyBytes: el secreto tiene que tener al menos 256 bits.

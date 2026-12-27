@@ -5,7 +5,7 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 // New arma la pila de producción: Guarded(Retrying(Client)).

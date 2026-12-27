@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/money"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/money"
 )
 
 // Fetcher es la interfaz común a todas las capas (HTTP, reintentos, breaker,

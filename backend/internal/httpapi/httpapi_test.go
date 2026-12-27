@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/metrics"
-	"github.com/CabreraRod/borratusdeudas/backend/internal/situacion"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/metrics"
+	"github.com/CabreraRod/MiSituacion/backend/internal/situacion"
 )
 
 const (

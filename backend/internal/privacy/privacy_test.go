@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/cuit"
+	"github.com/CabreraRod/MiSituacion/backend/internal/cuit"
 )
 
 func TestHasher(t *testing.T) {

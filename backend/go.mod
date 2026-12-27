@@ -1,4 +1,4 @@
-module github.com/CabreraRod/borratusdeudas/backend
+module github.com/CabreraRod/MiSituacion/backend
 
 go 1.27.4
 

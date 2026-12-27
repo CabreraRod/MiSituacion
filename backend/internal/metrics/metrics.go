@@ -13,7 +13,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/CabreraRod/borratusdeudas/backend/internal/bcra"
+	"github.com/CabreraRod/MiSituacion/backend/internal/bcra"
 )
 
 type Metrics struct {
