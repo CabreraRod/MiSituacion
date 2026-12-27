@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { armarMensaje, esObjetivo, MENSAJES, objetivoPara, OBJETIVOS, sumarHabiles } from "./mensajes";
+import { armarMensaje, armarReclamo, esObjetivo, MENSAJES, objetivoPara, OBJETIVOS, sumarHabiles } from "./mensajes";
 
 describe("armarMensaje", () => {
   it.each(OBJETIVOS)("%s: nombra a la entidad y deja los datos personales sin completar", (o) => {
@@ -22,6 +22,28 @@ describe("armarMensaje", () => {
 
   it("sin monto, deja el lugar marcado", () => {
     expect(armarMensaje("quita", { entidad: "X" })).toContain("[monto]");
+  });
+});
+
+describe("armarReclamo", () => {
+  it.each(OBJETIVOS)("%s: tiene lo que exige el BCRA", (o) => {
+    const r = armarReclamo(o, "Banco X S.A.");
+    expect(r).toContain("Banco X S.A. Número de reclamo: [número]");
+    expect(r).toContain("10 días hábiles");
+    expect(r).not.toContain("..");
+    expect(r).not.toContain("undefined");
+  });
+
+  it("averiguar y trato no reconocen la deuda", () => {
+    for (const o of ["averiguar", "trato"] as const) {
+      expect(armarReclamo(o, "X")).toContain("no implica reconocer la deuda");
+      expect(armarReclamo(o, "X")).not.toMatch(/mi deuda|cuánto debo/i);
+    }
+  });
+
+  it("solo corregir va por el trámite de la Central de Deudores", () => {
+    const central = OBJETIVOS.filter((o) => MENSAJES[o].reclamo.url.includes("central-deudores"));
+    expect(central).toEqual(["corregir"]);
   });
 });
 

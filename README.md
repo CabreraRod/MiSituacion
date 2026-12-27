@@ -20,7 +20,7 @@ La consulta oficial existe, pero muestra códigos, montos en miles de pesos y t�
 
 1. **¿Cómo estoy?** Pegás tu CUIL y ves cada deuda traducida: "Al día", "Atraso leve", "Irrecuperable"… Cada una dice qué significa, qué implica y qué podés hacer, con el historial de los últimos 24 meses.
 2. **¿Cómo salgo?** Cargás saldo, cuota mínima y tasa de cada deuda, y cuánto podés pagar por mes. Te muestra mes a mes cuándo terminás con las dos estrategias clásicas, **avalancha** (la más cara primero) y **bola de nieve** (la más chica primero), y cuánta plata te ahorra cada una.
-3. **¿Qué le digo al banco?** Para las deudas que hay que negociar: mensajes listos para pedir cuotas, ofrecer una quita o corregir un dato, y una calculadora que muestra cuánto te cobra de verdad la refinanciación que te ofrecen.
+3. **¿Qué le digo al banco?** Para las deudas que hay que negociar: mensajes listos para pedir cuotas, ofrecer una quita o corregir un dato (y el reclamo ante el BCRA, si no contestan), y una calculadora que muestra cuánto te cobra de verdad la refinanciación que te ofrecen.
 
 ## Demo
 

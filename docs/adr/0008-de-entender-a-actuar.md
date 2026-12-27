@@ -22,6 +22,8 @@ Cada deuda atrasada lleva a su paso siguiente, y hay dos herramientas nuevas que
 - Son plantillas fijas armadas en el navegador. No pasan por la API ni se envían: la persona copia y manda.
 - El nombre y el DNI quedan como `[corchetes]`. Pedirlos rompería el [ADR 0004](0004-privacidad-hmac.md) sin necesidad.
 - Reconocer una deuda reinicia la prescripción (Código Civil y Comercial, art. 2545). Por eso el pedido de información dice que no la reconoce, y los que sí pueden leerse como reconocimiento muestran un aviso antes.
+- Si la entidad no contesta en 10 días hábiles, la misma página arma el **reclamo ante el BCRA** y lista lo que exige cada trámite. Aclara que un plan o una quita los decide la entidad.
+- El **recordatorio** es un archivo de calendario armado en el navegador. No nombra a la entidad ni habla de deudas, porque los calendarios se comparten. Un aviso por mail o push obligaría a guardar datos de contacto ([ADR 0005](0005-sin-login.md)).
 - Las fuentes están en el encabezado del archivo. **Si se toca un texto legal, hay que volver a verificarlas.**
 
 En la URL viajan solo el tipo de mensaje y la posición de la deuda en la lista (`?para=quita&deuda=2`), nunca la entidad ni el monto.
